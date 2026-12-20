@@ -1,0 +1,570 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163A55}
+\definecolor{sea}{HTML}{00675F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft},pdftitle={Quadratic twists of exact rank two}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Quadratic twists of exact rank two}
+\fancyhead[R]{\small\color{ink}Research draft \quad 20 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ooK}{\mathcal O_K}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\vphi}{\varphi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/tree/main/preprints/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\small\bfseries NUMBER THEORY \quad / \quad RESEARCH DRAFT \quad / \quad 20 DECEMBER 2026}
+\par\medskip
+{\color{ink}\LARGE\bfseries\noindent Quadratic twists of exact rank two\par}
+\medskip
+\noindent{\large A proposed proof by local descent and sieving}\par
+\medskip\hrule\medskip
+\noindent\textbf{Status.} This manuscript gives a proposed argument, conditional on two stated inputs. Its new arguments have not been independently verified. In particular the distribution calculation in Section~\ref{sec:distribution} and the prime-value argument in Appendix~\ref{app:norm} require scrutiny. The status of the December preprints is separate from that of the deductions here.
+
+\begin{abstract}
+We force a nontorsion point on a twist with even rank and seek a two-descent bound below four. For an irreducible two-division cubic we take its binary value prime. An upper sieve with arbitrary dependence on quadratic symbols at denominator primes costs a factor approaching six. The proposed argument uses the odd equilibrium probability $0.83884\ldots$ in a family of auxiliary local conditions to beat this loss. The cyclic cubic case uses an extra localization at the real place. For reducible cubics we prepare local conditions by adjoining one prime at a time, then specialize linear factors and, where necessary, a quadratic norm. The argument also yields a proposed lower bound of order $H^{1/2}$ up to logarithmic losses for parameters of size at most $H$.
+\end{abstract}
+
+\section{The target and the inputs}
+Write $E^d$ for the quadratic twist of $E/\Q$ by $d\in\Q^\times/\Q^{\times2}$. We use the following two hypotheses.
+\begin{description}
+\item[(P)] For elliptic curves over $\Q$, the Mordell--Weil rank has parity given by the global root number and is congruent to
+$\dim_{\F_2}\Sel_2(E)-\dim_{\F_2}E[2](\Q)$ modulo two.
+\item[(H)] The Riemann hypothesis holds for the Dedekind zeta functions of all number fields.
+\end{description}
+The rank equality and finiteness statements announced in \cite{BSD,Sha} imply (P) by the functional equation, the Kummer exact sequence and the alternating perfect Cassels--Tate pairing on the finite Tate--Shafarevich group. In fact finiteness of its two-primary part suffices in conjunction with the two-parity theorem \cite{DD}. Hypothesis (H) is the assertion of \cite{ERH}. We use it for effective Chebotarev and to remove exceptional real zeros in a prime-element count. The separate elliptic-curve RH announcement \cite{EHR} is pertinent to the analytic comparison below.
+
+\begin{theorem}[Proposed result]\label{thm:main}
+Assume \textup{(P)} and \textup{(H)}. For every elliptic curve $E/\Q$ there are infinitely many distinct signed squarefree integers $d$ such that
+\[
+                   \rk E^d(\Q)=2.
+\]
+If one also assumes the BSD rank equality, these twists have a double zero at $s=1$.
+\end{theorem}
+We may replace $E$ by any one fixed quadratic twist, or by an isogenous curve. Twisting permutes squareclasses and preserves isogenies. To start with root number $+1$ one can use a negative twisting class locally square at $2$ and at the bad primes if the original sign is negative, by the coprime quadratic twist formula. Squarefreeness of the parameter is imposed only at the end by taking the signed squarefree representative.
+
+\subsection{Where the analytic argument stops}
+Take a monic integral separable cubic $f$ with $E\colon y^2=f(x)$, and set
+\[
+             G(u,v)=u^3 f(v/u),\qquad D=uG(u,v).
+\]
+Then $Dy^2=f(x)$ contains $P=(v/u,1/u^2)$. Except at finitely many slopes this point has infinite order. Indeed on $E$ it is defined over a field of degree at most two, and torsion points of bounded degree are finite by the height comparison and Northcott's theorem. We arrange positive root number and hence rank at least two by (P). It will be sufficient to show
+\begin{equation}\label{eq:target}
+               \dim\Sel_2(E^D)\le 3+\dim E[2](\Q).
+\end{equation}
+
+In the box of side $T$, with prime cutoff $X=T^\theta$, the conductor contributes at most $8/\theta$ to the triangular explicit-formula bound of \cite[Section 4, (22)--(23)]{N}. The forced point contributes $1$ and the prime squares contribute $1/2$. The error before logarithmic normalization contains $X^{1+\varepsilon}/T^2$. Thus the available limiting bound is $11/2$. Keeping these main terms and seeking a fixed gap below four requires
+\[
+             \theta>16/5.
+\]
+An error $O_\varepsilon(X^{\beta+\varepsilon}/T^2)$ would suffice for $\beta<5/8$. This is a threshold for that estimate alone. The rank equality transfers the two alternatives in \cite{N} without excluding either of them.
+
+There is also a restriction on changing the test function alone. For continuous positive definite $h$ supported on $[-1,1]$, Poisson summation, or Fej\'er summation of the periodization, gives $\widehat h(0)\le h(0)$ since the other Fourier coefficients of the periodization are nonnegative. For the same constant prime densities the two prime terms after division by $\widehat h(0)>0$ still sum to $3/2$, by $2\int_0^1h=\widehat h(0)$ for even $h$. The triangular function already minimizes the conductor factor. Results for density one among all twists do not control the small set selected here. The polynomial-family exponential moments of \cite[Theorem 1.4]{KS} control large ranks but with constants that need not distinguish two from four. The prime construction in \cite[Theorem 10.1]{AW} treats admissible split curves. Our use of a single point followed by parity allows a different factorization.
+
+\section{Local tools for two-descent}\label{sec:local}
+Use additive notation for squareclasses and bits when doing linear algebra, and multiplicative notation for representatives. All dimensions unless indicated are over $\F_2$. Put $M=E[2]$ and identify the two-torsion of every twist with $M$. At a place $v$, write $L_v(d)\subset H^1(\Q_v,M)$ for its Kummer image. Allow independent choices of $d_v$, unramified at almost all places, and write $V$ for the resulting Selmer space of global classes. The following facts from the metabolic description of two-descent \cite{KMR1,KMR2,PR} will be used also for these independent choices.
+\begin{itemize}
+\item Local Kummer spaces are maximal totally singular for the common quadratic refinement of the local Tate pairing. The sum of the local quadratic forms is zero on a global class. An odd good prime with unramified twist has unramified local condition $U_p\simeq M/(\mathrm{Fr}_p-1)M$, of dimension $w_p=\dim M^{\mathrm{Fr}_p}$. Either ramified condition is transverse to $U_p$.
+\item At one place, the image of the space obtained by deleting the local condition is maximal totally singular. Isotropy follows from reciprocity, and self-annihilation follows by Poitou--Tate duality. The parity change in $\dim V$ is the codimension of the intersection of the two local conditions in either one. In particular at a new ramified good prime it is $w_p\bmod 2$.
+\item At a real place with three real roots the two signs give distinct lines. This also follows from the signs of the three Kummer coordinates. The Kummer dimension at $2$ is $1+\dim M^{G_{\Q_2}}$.
+\end{itemize}
+Here and below $G_F$ denotes the absolute Galois group of $F$. For a finite set $B$ of new odd good primes give each a ramified condition. If $V$ was unramified there, put
+\[
+       t=\rk\left(V\longrightarrow\bigoplus_{p\in B}U_p\right),
+       \qquad b=\sum_{p\in B}w_p.
+\]
+Then the new space satisfies
+\begin{equation}\label{eq:change}
+         \dim V_{\rm new}\le \dim V+b-2t .
+\end{equation}
+Indeed the common strict kernel has dimension $\dim V-t$. The images of the new classes in the ramified spaces annihilate the old image by reciprocity, and the transverse pairing is perfect. At one place of width one the change is exactly $1-2t$. At width two it is $-2$ for $t=2$ and zero for $t=1$. For $t=0$ exactly one of the two ramified choices gives an increase by two, the other gives no change. To see this, in the split four-dimensional quadratic space the relaxed image is a totally singular complement to $U_p$ in the last case. There are just two such complements, differing by the unique nonzero alternating two-by-two matrix in dual coordinates. Both occur as ramified twists by the formula below. For $t=1$ the relaxed plane meets each complement in a line, by the two rulings of the split quadric.
+
+\subsection{Coordinates}
+If $K_f=\Q[X]/f$ and $\xi$ is the class of $X$, then $M$ is the kernel of sum on the three geometric coordinates. Thus $H^1(\Q,M)$ is the norm kernel on $K_f^\times/K_f^{\times2}$, with the analogous local description. The splitting by the diagonal follows from odd degree. The pairing is the sum of Hilbert symbols on the factors, with corestriction understood. The connecting class for a point of $dy^2=f(x)$ is $d(x-\xi)$. This is the usual Kummer formula on the model with roots $d e_i$, where $e_i$ are the roots of $f$. At a root the missing coordinate is set by the norm relation. In particular for the displayed point $P$ the class is
+\begin{equation}\label{eq:point}
+                  C=G(u,v)(v-u\xi).
+\end{equation}
+At a split odd good prime use valuation and unit bits in that order, so that $H^1=M\oplus M$ and $U=0\oplus M$. Write $w_i$ for the vector with zero at $i$ and ones elsewhere. At $d=p\epsilon$ the torsion points give a graph $(x,A x)$ with
+\begin{equation}\label{eq:A}
+ (A w_i)_j=[\epsilon(e_i-e_j)]_p\ (j\ne i),\qquad
+ (A w_i)_i=[(e_i-e_j)(e_i-e_k)]_p
+\end{equation}
+for distinct $i,j,k$, where $[\,]_p$ is the nonsquare bit of a unit. Changing the unit bit adds the identity. The pairing of $(x,u)$ with $(y,v)$ is
+$x\cdot v+u\cdot y+[-1]_p x\cdot y$ using the dot product on the norm kernel. All our new primes avoid denominators and the discriminant.
+
+We also use the scalar form of global duality. On a rational line in $M$, take the inverse images $B_v$ of the local conditions in $H^1(\Q_v,\F_2)=\Q_v^\times/\Q_v^{\times2}$. Let $B$ and $B^*$ denote the scalar Selmer spaces for $B_v$ and $B_v^\perp$ under the Hilbert symbol. Then
+\begin{equation}\label{eq:scalar}
+ \dim B-\dim B^*=\sum_v\big(\dim B_v-\tfrac12\dim H^1(\Q_v,\F_2)\big).
+\end{equation}
+This is the Greenberg--Wiles formula, equivalently the dimension formula for the localization exact sequence. A finite list of local corrections modulo $B_v$, zero elsewhere, comes from a global scalar if and only if it is orthogonal to $B^*$ by that sequence. We will use this exact assertion when the map from scalar classes to $H^1(\Q,M)$ has a kernel.
+
+
+\section{Irreducible cubics and a sieve with local information}\label{sec:sieve}
+Take $f$ irreducible, with positive root number for $E$ after the fixed replacement above. Enlarge a fixed set $S$ of finite primes to contain $2,3$, the divisors of the polynomial discriminant and the primes up to a large constant. Choose an integer $m$ supported on $S$ divisible by $8N_E$ and by the conductor of the quadratic field of the discriminant when it is nonsquare. At finite places in $S$ take
+\begin{equation}\label{eq:AP}
+             v\equiv b_0,\qquad u\equiv m^2 b_0\pmod {m^3},
+             \qquad (b_0,m)=1 .
+\end{equation}
+Thus $D$ is a local square at $S$, and $C$ in \eqref{eq:point} is locally trivial there, since $G\equiv v^3$ and $v-u\xi\equiv v$ to sufficient precision. Increase the exponents in $m$ if necessary.
+
+If the splitting group is $S_3$, choose $b_0$ with discriminant character $-1$. If it is $C_3$, take $b_0=1$. We take $u>0$, $G>0$, and in the cyclic case place $v/u$ strictly between the smallest and middle roots. This makes $C$ nonzero at infinity. The cubic can be rescaled by $x\mapsto x/k^2$ with clearing of denominators, before choosing $S$, so the desired open interval contains an integer $a+1$. In the $S_3$ case take $a+1$ above all real roots.
+
+Apply the fixed progression theorem of Heath-Brown and Moroz \cite[Theorem 2]{HBM} in coordinates $(u,w)$ with $v=au+w$, to the norm $G(u,au+w)$. With $L=m^3$, take fixed representatives $u_0,w_0$ of \eqref{eq:AP} in these coordinates and
+\[
+           u=u_0+Li,\quad w=w_0+Lj,\qquad i,j\in I=(X,X+\eta X],
+        \qquad \eta=(\log X)^{-c_0},
+\]
+where $c_0>0$ is the fixed exponent in that theorem. Put $J=|I|=\eta X$ for its length. The norm basis is $(a-\xi,1)$ and the fixed ideal removed in the norm theorem is trivial by \eqref{eq:AP}. There is no fixed prime divisor, as outside $S$ the pair $(0,1)$ is available locally. For $\ell\notin S$ let $\rho(\ell)$ be the number of roots of $f$ modulo $\ell$. The number of pairs giving a prime value is at least
+\begin{equation}\label{eq:hbm}
+  (1+o(1))\frac{J^2}{3\log X}\,\mathfrak S,\qquad
+  \mathfrak S=\prod_{\ell\in S}(1-1/\ell)^{-1}
+     \prod_{\ell\notin S}\left(1-\frac{\rho(\ell)-1}{\ell}\right)>0.
+\end{equation}
+Indeed away from $S$ there are $1+(\ell-1)\rho(\ell)$ zero pairs, and dividing the complementary density by $1-1/\ell$ gives the indicated factor. In the notation of \cite[(3.1)]{HBM}, $\Gamma(\ell)=\rho(\ell)/(\ell+1)$ off $S$ and zero on $S$. Their count of distinct primes suffices for this lower bound.
+
+For a prime value $p=G(u,v)$, we have $p\asymp X^3$, $p\nmid u$, and $(u,v)=1$. Its width is one for $S_3$, because it has a root and its discriminant character is $-1$. For $C_3$ it splits completely. The squareclass of $D$ is positive and locally square at $S$, so the root number is positive.
+
+\subsection{A weighted upper bound}
+For each $u$, let $b_u$ be an arbitrary zero-one function of the signs $(v/\ell)$ at the distinct primes $\ell\mid u$ outside $S$. Write $\bar b_u$ for its average with independent fair signs. At zero symbols define its value by averaging over the missing signs. In particular it stays nonnegative. Put $\bar b=J^{-1}\sum_{i\in I\cap\Z}\bar b_u$.
+\begin{lemma}\label{lem:sieve}
+For each fixed $0<\delta<1$, the number of prime pairs counted with weight $b_u$ is at most
+\[
+ \frac{J^2}{\log X}\,\frac{2}{1-\delta}
+  \mathfrak S_0\big(\bar b+O(\epsilon_S)+o(1)\big),
+ \quad
+ \mathfrak S_0=\prod_{\ell\in S}(1-1/\ell)^{-1}
+  \prod_{\ell\notin S}\frac{1-\rho(\ell)/\ell}{1-1/\ell},
+ \quad
+ \epsilon_S=\sum_{\ell\notin S}\ell^{-2}.
+\]
+The constant on $\epsilon_S$ is absolute for $S$ containing the primes through $7$, and $\mathfrak S_0/\mathfrak S=1+O(\epsilon_S)$.
+\end{lemma}
+\begin{proof}
+Use a Selberg upper square at level $Y=X^{1-\delta}$ and write $Z=Y^{1/2}$. Put $g(\ell)=\rho(\ell)/\ell$ off $S$ and zero on $S$, extending multiplicatively on squarefree integers. Work only with squarefree indices supported on $g(\ell)>0$. Write $h(\ell)=g(\ell)/(1-g(\ell))$ with the same extension and $H(Z)=\sum_{d\le Z}h(d)$ on these indices. Then
+\[
+                         H(Z)\sim \mathfrak S_0^{-1}\log Z .
+\]
+Indeed $\sum h(d)d^{-s}=\prod_\ell(1+h(\ell)\ell^{-s})$ is asymptotic to $\mathfrak S_0^{-1}/s$ as $s\downarrow0$. Divide by $\zeta(1+s)$ and pass to the limit in the product, using convergence of $\sum_{\ell\notin S}(\rho(\ell)-1)/\ell$ by the prime ideal theorem for the cubic field and partial summation. The remaining terms in the logarithm are absolutely summable. The assertion follows by the Hardy--Littlewood--Karamata Tauberian theorem for the nonnegative measure with masses $h(d)$ at $\log d$.
+
+For clarity, in the independent model let $I_d$ indicate simultaneous divisibility at primes of $d$, each with probability $g(\ell)$. Use the square $(\sum_{d\le Z}\lambda_d I_d)^2$. Put $y_r=\sum_{r\mid d,\ d\le Z}\lambda_d g(d)$. Its expectation is
+\[
+ \sum_{d,e\le Z}\lambda_d\lambda_e g([d,e])
+     =\sum_{r\le Z}y_r^2/h(r),
+\]
+by expanding $1/g((d,e))=\sum_{r\mid(d,e)}1/h(r)$. Choose $y_r=\mu(r)h(r)/H(Z)$. Inversion gives $\lambda_1=1$ and $|\lambda_d|\le h(d)/g(d)\ll_\varepsilon d^\varepsilon$. The expectation is $1/H(Z)$, and the expanded coefficients at each squarefree modulus $d\le Y$ are $O_\varepsilon(d^\varepsilon)$ by the divisor bound. These fixed coefficients, before restricting to primes away from $u$, do not depend on $u$.
+
+For $(d,u)=1$, $d\mid G$ gives $\rho(d)=\prod_{\ell\mid d}\rho(\ell)$ progressions $v\equiv r u\bmod d$. In the sieve we may omit primes dividing $u$ for each $u$ since we seek an upper bound. To get a uniform main term one can use the same upper weights restricted to $(d,u)=1$ as follows. For a product model with independent divisibility events of probabilities $g(\ell)$, the sieve polynomial is everywhere nonnegative and at least one on the sifted outcome. Conditional on none of the primes dividing $u$ being selected, its expectation is at most its unconditional expectation divided by
+$\prod_{\ell\mid u,\ \ell\notin S}(1-g(\ell))$. This conditional expectation is precisely the restricted main sum. The mean excess over one of the reciprocal product is $O(\epsilon_S)+o(1)$. Expand over squarefree $n\mid u$ outside $S$ with coefficients $\prod_{\ell\mid n}\rho(\ell)/(\ell-\rho(\ell))$, bound the frequency by $1/n+O(1/J)$ for $n\ll X$, and use $\prod_{\ell\mid n}\rho(\ell)/(\ell-\rho(\ell))\ll_\varepsilon n^{-1+\varepsilon}$. The comparison of $\mathfrak S_0$ and $\mathfrak S$ is termwise. The constant Fourier coefficient $\bar b_u$ now gives the required main bound. Its elementary progression errors sum to $O_\varepsilon(XY^{1+\varepsilon})$.
+
+For clarity we prove that the nonconstant coefficients are negligible even with arbitrary $u$-dependence. Replace $\1_I(j)$ by a smooth majorant which equals one on $I$, has transition length $J/\log^2 X$ on each side and is supported in the resulting enlargement. Use it for all terms of the nonnegative upper sieve. Its mass is $J(1+o(1))$, and the same constant-term calculation follows by partial summation. Use $W(w)$ for the corresponding smooth weight on $w=w_0+Lj$. Its Fourier transform and derivatives have the usual rapid decay at scale $X^{-1}$ up to powers of $\log X$.
+
+Expand $b_u$ in products of signs. The nonconstant terms are $c_{u,n}(v/n)$ with $1<n\mid u$ squarefree, $(n,L)=1$, $|c_{u,n}|\le1$. This expansion also implements the missing-sign convention. Write $u=nz$ and $w\equiv (r-a)u\bmod d$, $w\equiv w_0\bmod L$. Since $n\mid u$, the character is $(w/n)$. Split the fixed $L$-progression by additive characters, or use the following direct description. Write $w=w_0+Lj$ with $j=j_0+dk$. Let $w_*=w_0+Lj_0$ and $D_0=Ld$. Poisson summation in $k$, using the primitive quadratic Gauss sum modulo $n$, yields, up to a factor of modulus one,
+\begin{equation}\label{eq:poisson}
+ \frac{1}{D_0\sqrt n}\sum_{h\ne0}\leg{h}{n}
+ \widehat W\left(\frac{h}{nD_0}\right)
+ \e\left(\frac{h w_*\bar n}{D_0}\right),
+ \qquad \e(x)=\exp(2\pi i x).
+\end{equation}
+Here $\bar n$ is the inverse modulo $D_0$. To check the phase, expand $w$ modulo $nD_0$ by the Chinese remainder theorem. The factor $(D_0/n)$ from the Gauss sum is independent of $h$. Crucially $w_*\bar n$ is $(r-a)z$ modulo $d$, and modulo $L$ it is fixed after splitting $n$ into residue classes modulo $L$.
+
+For $n\asymp M_0$, fixed $z,d,r$ and one such residue class, put $H_0=M_0d/X$. With any sufficiently small fixed $\varepsilon>0$ we may discard $H_0<X^{-\varepsilon}$ and truncate at $|h|\ll H_0 X^{2\varepsilon}$ with arbitrary power saving, by smoothness. The variation in $n$ of $X^{-1}\widehat W(h/(nD_0))$ is bounded by a power of $\log X$ on this dyadic interval, uniformly in $h$, by differentiation and integration by parts. Equivalently, cut off $n/M_0$ smoothly on a slightly larger interval and use Fourier inversion in $\log(n/M_0)$, with transform bounded by $O((\log X)^C(1+|t|)^{-2})$ uniformly in $h$. Thus all $h$-coefficients may be taken independent of $n$ at a cost $(\log X)^C$.
+
+For $R\ge1$ the quadratic large sieve \cite{HB} gives
+\[
+ \sum_{n\asymp M_0}^{*}
+ \left|\sum_{1\le h\le R}a_h\leg{h}{n}\right|^2
+ \ll_\varepsilon (M_0 R)^\varepsilon(M_0+R)R
+ \quad (|a_h|\le1).
+\]
+The star denotes odd squarefree integers. To allow all $h$, write $h=s^2 h_0$ with $h_0$ squarefree, separate parity, and apply the triangle inequality in $\ell^2_n$. The coprimality restriction $(s,n)=1$ can be dropped after squaring each separate norm. Summing the resulting $1/s$ costs a logarithm, absorbed in $\varepsilon$. Negative $h$ give the same bound. Since $d\le Y$ we have $R\ll M_0$ for $\varepsilon$ small. By Cauchy--Schwarz the sum of the absolute values of \eqref{eq:poisson} over $n$ in this block is
+\[
+ \ll_\varepsilon X^{O(\varepsilon)}
+   \frac{X}{d\sqrt{M_0}} M_0\sqrt{M_0 d/X}
+   =X^{O(\varepsilon)}M_0\sqrt{X/d}.
+\]
+There are $O(X/M_0)$ choices for $z$. Summing dyadic blocks, roots and $d$ costs in total
+$O_\varepsilon(X^{3/2+O(\varepsilon)}Y^{1/2})$. Take $\varepsilon$ sufficiently small in terms of $\delta$. This proves the lemma.
+\end{proof}
+
+
+\section{Distribution of the auxiliary Selmer dimension}\label{sec:distribution}
+Keep the irreducible setup. At finite $S$ use $L_v(1)$, and at infinity fix either available sign. For uniform $i\in I\cap\Z$, start with unramified conditions elsewhere. At every $q\notin S$ with $\ord_q u$ odd, replace the unramified condition by that of a ramified twist with an independent fair unit bit. Call the resulting space $V(u)$. The probability here averages over $i$ and the bits, before imposing a prime cubic value.
+\begin{prop}\label{prop:tail}
+Under \textup{(H)}, with $r=\dim V(u)$,
+\[
+    \limsup_{X\to\infty}\Prob(r\text{ odd},\ r\ge3)
+    \le 1-4\prod_{j=0}^{\infty}(1+2^{-j})^{-1}
+    <0.162 .
+\]
+\end{prop}
+We supply the proof since the ordering by $u$ and the choice of independent local conditions matter. The transition on nonnegative integers used in \cite{KMR2} is
+\[
+ \mathcal M(s,s-1)=1-2^{-s},\qquad \mathcal M(s,s+1)=2^{-s}.
+\]
+At zero the downward transition has probability zero. The square of this chain is irreducible and aperiodic on each parity class. Detailed balance gives stationary weights proportional to $\prod_{j=1}^s2/(2^j-1)$, with empty product one. The normalizing sum is $\prod_{j\ge0}(1+2^{-j})$ by expanding the product (or the $q$-binomial identity). Each parity has half the mass since every step changes parity. The limiting conditional mass at one is therefore twice the weight at one divided by the normalizing sum, namely $4\prod_{j\ge0}(1+2^{-j})^{-1}=0.83884\ldots$. For the displayed inequality it suffices to truncate after $j=14$ and bound the remaining product by $\exp(2^{-14})$.
+
+\subsection{Frobenius evaluation}
+Put $K=\Q(M)$, $G_0=\Gal(K/\Q)$ and $k=\End_{G_0}M$, equal to $\F_2$ for $S_3$ and $\F_4$ for $C_3$. The restriction of $H^1(\Q,M)$ to $G_K$ is injective since $H^1(G_0,M)=0$ by the normal subgroup of order three. For $k$-independent classes $z_1,\ldots,z_s$ the joint map on $G_K$ has image $M^s$. A proper submodule of this semisimple module would be killed by a nonzero $k$-linear combination of the projections, contradicting independence. The same image holds on adjoining any fixed abelian extension to $K$, since a quotient arising from this intersection would be a trivial $G_0$-module and $M^s$ has no such quotient. Consequently over a fixed Frobenius on $K$ and a compatible fixed residue class the joint cocycle values are uniform on $M^s$ in the finite group. At a transposition one projects to the one-dimensional coinvariants. At split primes one uses the full two-dimensional values. These statements about a Frobenius element are used only for conjugacy-invariant events such as the rank or the kernel of evaluation.
+
+\subsection{The cyclic case and the extra endomorphisms}
+Suppose $G_0=C_3$, and let $\sigma$ cyclically permute the three coordinates. It acts as a generator of $\F_4^\times$ on $M$. Put $b_i=(e_i-e_j)(e_i-e_k)$ and let $\kappa\in H^1(\Q,M)$ be represented by $(-b_i)_{i=1}^3$. Its norm is a square since the discriminant is square. It is nonzero since its signs at the three real roots are mixed. At split primes outside $S$ distinguish those with $\loc_q\kappa\ne0$. They have density $(1/3)(3/4)=1/4$ by the evaluation just proved, and the other split primes have density $1/12$.
+
+At a distinguished prime, either ramified plane $L$ satisfies
+\begin{equation}\label{eq:f4}
+                         L\cap\sigma L=0 .
+\end{equation}
+Indeed if its matrix $A$ commuted with $\sigma$, the three bits $(A w_i)_i$ would agree. Their sum is $[-1]_q$ by \eqref{eq:A}, hence $-b_i$ would all be squares. A noncommuting $\F_2$-linear map on $\F_4$ has the form $x\mapsto a x+b x^2$ with $b\ne0$. Its commutator with $\sigma$ is invertible. This proves \eqref{eq:f4}. Also none of the nonzero multiples in $\F_4\kappa$ can belong to the Selmer space after imposing one such condition, since they are unramified and locally nonzero there.
+
+For any current space $V$, let $V_0=\{z\in V:\sigma z\in V\}$. This is the largest $\F_4$-subspace in $V$. Upon adjoining a distinguished prime, the new $V_0$ consists exactly of the old $V_0$ with zero localization there, by \eqref{eq:f4}.
+
+There is a second condition to check. Even when $V_0=0$, one must exclude the possibility that $\kappa\in V+\sigma V$ before using uniform evaluations conditional on $\loc_q\kappa\ne0$. The following estimate uses the unit bits.
+\begin{lemma}\label{lem:depend}
+Start with a fixed space of dimension $r_0$ and adjoin $j$ distinguished primes with independent fair unit bits. Conditional on those primes and the initial conditions,
+\[
+             \Prob(\kappa\in V+\sigma V)\le 2^{r_0-j}.
+\]
+\end{lemma}
+\begin{proof}
+If $\kappa=z+\sigma z'$ with $z,z'\in V$, write $x'$ for the valuation of $z'$ at one of the $j$ primes. The valuation of $z$ must be $\sigma x'$. The unit equation is
+\[
+               (A\sigma+\sigma A)x'=\loc_q\kappa
+\]
+with the right side viewed as the unit vector. The commutator is invertible and independent of the choice between $A$ and $A+1$. Thus $x'$ is prescribed and nonzero at every one of these primes. All possible global $z'$ satisfying the original conditions away from these primes and these prescribed valuations form at most a coset of the initial space, since the difference is unramified there. Each candidate forces every one of the $j$ bits by its unit coordinates. A union bound proves the estimate.
+\end{proof}
+
+\subsection{Sampling the prime divisors}
+We detail the passage from effective Chebotarev to the denominator ordering. Write $B=\log\log X$, $\lambda=1/1000$ and
+\[
+                 Y_0=\exp((\log X)^\lambda).
+\]
+For $S_3$ select the prime divisors above $Y_0$ with transposition Frobenius. For $C_3$ select the distinguished divisors above $Y_0$. Primes with square dividing $u$ above $Y_0$ occur with probability $o(1)$ by summing $1/q^2+O(1/J)$ up to $O(\sqrt X)$. The following bounds hold with probability $1-o(1)$, where $r_0$ is the dimension after imposing the unselected conditions and $k_0$ the number selected:
+\[
+\begin{array}{c|ccc}
+ & r_0\ \text{at most}& k_0\ \text{at least}&\omega(u)\ \text{at most}\\ \hline
+ S_3&0.36B&0.48B&2B\\
+ C_3&0.19B&0.24B&2B .
+\end{array}
+\]
+Indeed the count of prime divisors of a fixed Frobenius type of density $\alpha$ is $(\alpha+o(1))B$ in probability. Up to $Y_0$ it is $(\lambda\alpha+o(1))B$. For primes up to $X^{1/4}$ this follows by the second moment, using joint divisibility frequency $1/(pq)+O(1/J)$ for distinct primes off $S$ and the prime ideal theorem with Chebotarev. Larger primes contribute $O(1)$ factors. Each additional condition can raise dimension by at most its width. For $S_3$ the unselected split density is $1/6$ and for $C_3$ the unselected split density above the cutoff is $1/12$. This proves the table including the harmless contribution from small primes.
+
+Partition the selected primes by intervals of relative length $(\log X)^{-A}$, beginning at $Y_0$, for a fixed $A>c_0+5$, and by their classes modulo $L$. With probability $1-o(1)$ no two selected factors occupy the same numerical interval. In fact for primes up to $X^{1/4}$ the reciprocal pair sum is $o(1)$ by counting integers in the intervals. For larger primes one may count multiples over the entire range $1\le u\ll X$ and lose a factor $O((\log X)^{c_0})$ on division by $J$. The reciprocal pair sum over the full range is $O(B(\log X)^{-A}+B/Y_0)$, which also handles pairs straddling the cutoff $X^{1/4}$. Ignore products within relative distance $O(B(\log X)^{-A})$ of either endpoint of the interval for $u$. This loses $o(1)$ by direct counting. More precisely discard whole product boxes crossing an endpoint, all of whose products lie in that boundary layer.
+
+Fix the complementary factor of $u$, the list of selected intervals and residues, and the unselected local bits. In every retained box, independently choosing one prime of the specified type in each slot with uniform counting measure gives precisely the uniform distribution on its products. Indeed the complementary factor contains no further selected primes, distinct slots give unique factorizations, the congruence of $u$ is fixed, and the whole box lies in range. One may first implement these restrictions using bounds on the counts of prime factors and widths, which are constant on each box. The selected unit bits are still independent and fair. We expose the primes in increasing slot order.
+
+At any step the fields cut out by the previous Selmer classes over $K$, together with the fixed residue field $\Q(\zeta_L)$ and, in the cyclic case, $\kappa$, have degree at most $(\log X)^{O(1)}$. Indeed all dimensions are $O(B)$, and each cocycle costs a factor at most four over $K$. Their ramification lies over $S$ and primes dividing the previous product or the complementary factor. The logarithm of their absolute discriminant is $(\log X)^{O(1)}$ by the standard different bound $v_p(\disc F)\le [F:\Q](1+v_p([F:\Q]))$ for Galois $F$. By effective Chebotarev under (H) \cite{LO}, each conjugacy-invariant test at a slot of lower endpoint $y$ has count equal to its group proportion times the logarithmic integral of the interval, up to $y^{1/2}(\log X)^{O(1)}$. Summing over conjugacy classes still has this form. Dividing by the count for the fixed compatible type and residue, we get probability errors smaller than any negative power of $\log X$, uniformly in the past. These errors summed over $O(B)$ slots are negligible. This argument also applies to any event defined by evaluation on a subspace of the current space.
+
+\subsection{Transitions and convergence}
+For $S_3$ a selected prime has width one. The old image vanishes with probability $2^{-r}$ up to the negligible errors just described, by Frobenius evaluation. Thus the transition is $\mathcal M$.
+
+For $C_3$ the first distinguished prime removes all nonzero elements of $\F_4\kappa$ from the space. Thereafter, as long as $V_0\ne0$, one nonzero vector in it independent of $\kappa$ evaluates nontrivially with probability $3/4$ up to negligible errors. This reduces $\dim_{\F_4}V_0$ by one. Initially this dimension is at most $0.095 B$. By binomial domination it is zero with probability $1-o(1)$ after $\lfloor0.21B\rfloor$ steps and stays zero. Lemma~\ref{lem:depend} and a union bound show that, with the same probability, $\kappa$ is outside $V+\sigma V$ at every step from that time onward. The latter bound is applied for each fixed list of primes before averaging its bits, without conditioning on any intermediate dimensions.
+
+On these states an $\F_2$-basis is $\F_4$-independent, since a dependence can be written $z+\sigma z'=0$. Joint evaluation, even conditional on the distinguished type, is a uniform two-by-$r$ matrix. With $x=2^{-r}$ the probabilities of ranks $0,1,2$ are $x^2,3x(1-x),(1-x)(1-2x)$. Combining with the fair bit and the local change rule yields $\mathcal M^2$. These transitions may be used by a coupling stopped at the first exceptional state, whose probability is $o(1)$. Conditioning the transition law on future success is unnecessary.
+
+For completeness the dimension is tight by the time mixing is needed. At any cyclic step, at least $\lceil r/2\rceil$ independent vectors over $\F_4$ can be chosen from $V$. Without conditioning on the $\kappa$ test, failure of full rank for their split evaluation has probability at most $3\cdot 2^{-\lceil r/2\rceil}$. Conditioning costs at most $4/3$. Thus at large dimension the probability of a drop by two tends to one uniformly, even during the initial steps. In the transposition case the probability of a drop by one is $1-2^{-r}$. To quantify this, fix a small $t>0$ and take a sufficiently large fixed threshold. Above it the conditional expectation of $\exp(t r_{\rm next})$ is at most $\exp(t r-0.9 t w)$, with $w=2$ or $1$ respectively. Below it that expectation is bounded. Iteration gives a bounded exponential moment by step $\lfloor0.21B\rfloor$ for $C_3$ and by step $\lfloor0.44B\rfloor$ for $S_3$, using the table. In both cases a number of steps tending to infinity remains. Tightness and convergence of $\mathcal M^2$ on each parity class now prove Proposition~\ref{prop:tail}, allowing any mixture of parities.
+
+\subsection{Returning to the prime pairs}
+For prime $G=p$, at each $q\mid u$ outside $S$ the actual local unit bit for odd valuation is that of $u/q^{\ord_q u}$ plus the bit of $v$, because $G\equiv v^3\bmod q$. For even valuation the condition is unramified. Thus the auxiliary model exactly computes the constant coefficient in Lemma~\ref{lem:sieve}.
+
+For $S_3$ use the actual real condition. For $C_3$ use the opposite real condition. In both cases the auxiliary dimension $r$ on a prime pair is odd, since the actual Selmer dimension is even by (P) and the parity changes are one at $p$ in the first case and two at $p$ plus one at infinity in the second. For $S_3$, $r=1$ gives actual dimension at most two.
+
+In the cyclic case, let $Z$ be the kernel of localization at $p$ in the actual Selmer space. For $z\in Z$ pair it globally with $\sigma C$ of \eqref{eq:point}. At $S$ the latter vanishes, as it does at primes dividing $u$ outside $S$ since $G(v-u\xi)\equiv v^4$ there. At every other finite place except $p$ both classes are unramified, and at $p$ the first is zero. At infinity $C$ is the nonzero vector in the actual line. The line generated by $\sigma C$ is distinct, so vanishing of the real pairing forces $\loc_\infty z=0$. Hence $Z\subset V(u)$ for the opposite real condition. The actual dimension is at most $r+2$, sufficient when $r=1$.
+
+Use as bad indicator the event of Proposition~\ref{prop:tail}. The upper bound divided by \eqref{eq:hbm} has limsup at most
+\[
+         \frac{6}{1-\delta}\,(1+O(\epsilon_S))\,(0.162+O(\epsilon_S)).
+\]
+For an explicit margin take $\delta=1/100$ and include every prime through $10^4$ in $S$. The local ratio off $S$ is $1+(1-\rho(\ell))/((\ell-1)(\ell+1-\rho(\ell)))\le1+2/\ell^2$. Thus $\mathfrak S_0/\mathfrak S\le\exp(2/10^4)<1.000201$, and the mean excess in the proof of Lemma~\ref{lem:sieve} is bounded in the limit by
+\[
+ \prod_{\ell\notin S}\left(1+\frac{\rho(\ell)}{\ell(\ell-\rho(\ell))}\right)-1
+ \le \exp(4/10^4)-1<0.000401.
+\]
+Thus the limsup is at most $6\cdot1.000201(0.162+0.000401)/0.99<0.985$. Every remaining prime pair satisfies \eqref{eq:target}. The new prime $p\asymp X^3$ occurs to odd valuation in $D$, ensuring infinitely many squareclasses. This completes the irreducible case.
+
+
+\section{Three rational roots}\label{sec:full}
+Write $f(x)=\prod_{i=1}^3(x-e_i)$ with integral roots and put $l_0=u$, $l_i=v-e_i u$. All three torsion directions $w_i$ are rational. Here $H^1(\Q,M)=M\otimes \Q^\times/\Q^{\times2}$. We first prepare independent local conditions. The set $S$ now contains infinity and a finite set including $2,3$ and every prime dividing a difference of roots. It will grow by finitely many auxiliary primes.
+
+\subsection{Reducing the initial space}
+At each finite place of $S$ choose $d_v$ of valuation congruent to $1-\min_{i\ne j}\ord_v(e_i-e_j)$ modulo two. For every $i$, one of the differences involving $e_i$ attains this minimum by the ultrametric inequality. The projection to coordinate $i$ of the local Kummer space is nonzero, by evaluating at the corresponding other torsion point. Consequently for each line $\langle w_i\rangle$ its scalar inverse image has dimension at most one at odd primes and at most two at $2$. At infinity choose the sign making the initial dimension even, using the real parity change. At all other places take unramified conditions. Formula \eqref{eq:scalar} gives $\dim B-\dim B^*\le1$ for each of the three lines, and the inequality persists at any new ramified good prime by transversality.
+
+We claim that by adjoining finitely many ramified primes to $S$ we can obtain $V=0$. At a fresh prime the evaluation of $V$ is obtained by applying a single functional on its finite scalar coefficient space to each component. Every functional occurs by quadratic Chebotarev. If $\dim V\ge2$ and $V$ is not contained in a single line tensored with the scalar space, some functional gives rank two. In fact a linear space of maps of rank at most one has either a common image line or a common kernel of codimension one. To see this, two simple tensors with independent first and second factors have sum of rank two. Fix one nonzero tensor and apply this observation to each other tensor and then to pairs. The common kernel alternative is impossible since evaluation by all functionals separates $V$. A rank-two prime decreases dimension by two.
+
+If $V$ is contained in $\langle w_i\rangle$ tensored with the scalar space, choose a nonzero scalar $a$ occurring in it. Write $b_i=(e_i-e_j)(e_i-e_k)$. If $b_i$ is nonsquare take a new prime with $[a]_q=[b_i]_q=1$. Otherwise take $[a]_q=[a^*]_q=1$ for some nonzero $a^*\in B^*$, which exists by \eqref{eq:scalar} since $\dim B=\dim V\ge2$. Two nontrivial quadratic characters can always simultaneously be negative. The old image has rank one, so switching to a ramified condition preserves dimension and introduces a class with nonzero ramification, in direction $w_i$ by orthogonality. This class cannot be confined to the same line. In the first case its $i$-th unit coordinate is nonzero by \eqref{eq:A}. In the second case a scalar ramified at $q$ would have nonzero pairing with $a^*$ there and zero elsewhere, impossible by reciprocity. The preceding rank-two step now applies. Iteration proves the claim.
+
+\subsection{Four remaining dimensions and four primes}
+Choose an additional good prime $q_1\equiv3\bmod4$. Since the old space is zero, one of the ramified choices creates dimension two, with valuation at $q_1$ an isomorphism to $M$. Keep that choice. Its matrix $A$ is nonscalar, since $\sum_i(Aw_i)_i=[-1]_{q_1}=1$. Choose $y\in M$ with $y,Ay$ independent. For a nonscalar matrix on a two-dimensional space such a vector exists, since preserving every line forces a scalar. Choose another prime $q_2$ splitting in all quadratic extensions generated by $-1$, $2$ and primes already in $S\cup\{q_1\}$. All needed constant differences are then squares there. Choose $d_{q_2}=q_2$. Its matrix is zero. The old two classes localize trivially at $q_2$ because their scalar coordinates are supported on the previous places. The two independent classes $q_2\otimes M$ (writing the scalar first here) satisfy every condition by the choice of $q_2$. The space is now exactly four-dimensional by \eqref{eq:change}, with the old two classes and these two as a direct sum. Include $q_1,q_2$ in $S$.
+
+We realize local slopes so that $D=\prod_{j=0}^3l_j$ has the chosen squareclass at every place of $S$, and so the point class $C$ is zero there except at $q_1$, where it equals $(y,Ay)$. This is possible by taking local points on the chosen twists sufficiently close to the identity except at $q_1$, where we take a point close to the torsion point with the specified Kummer image. Kummer cosets are open. Avoid the finitely many exceptional slopes. Taking $x=v/u$ gives $D=u^4 f(x)$, so these choices are unaffected by scaling. At $q_2$ take $v$ a nonsquare unit and $u/q_2$ a nonsquare unit. The slope is near infinity in the sense that $D/q_2$ is a square unit and $C=0$ by reduction. At each finite place use integral coordinates, fixing the exact valuations and sufficiently many unit digits, and at infinity use a small real open box with all signs fixed.
+
+Let $c_j$ be the signed product of the prescribed finite prime powers in $l_j$, with the sign of $l_j$ at the real box. The linear forms $l_j/c_j$ on a common congruence progression are integral affine polynomials, positive in the chosen cone and units at the primes of $S$. At any other prime the four lines cannot exhaust the plane, since that prime is at least five. Their homogeneous parts are pairwise independent. The linear equations in primes theorem \cite{GT,GTZ} therefore gives unbounded pairs with
+\[
+                             l_j=c_j p_j\qquad (0\le j\le3)
+\]
+for distinct large primes $p_j$. One takes boxes dilated within the cone and can avoid equality lines. At $q_2$ all four $p_j$ are nonsquares, since $c_j$ with its $q_2$-part removed is a local square.
+
+For $z\in V$ let $\Phi(z)=(z(p_j))_{j=0}^3\in M^4$ be the four unramified evaluations. At the new primes the valuations of $C$ are $y_0=0$ and $y_i=w_i$ for $i=1,2,3$, by \eqref{eq:point}. For any $g\in\End_{\F_2}(M)$ the class $gC$ is global. Reciprocity gives
+\[
+     \sum_{j=0}^3 z(p_j)\cdot g y_j
+       = \langle \loc_{q_1}z,\ g(y,Ay)\rangle_{q_1}.
+\]
+If $\loc_{q_1}z=(x,Ax)$, subtract the graph vector $(gy,Agy)$ in the second argument, using isotropy. The right hand side becomes $x\cdot(gAy+Agy)$. As $g$ varies, $gAy+Agy$ runs over $M$ by independence of $y,Ay$. Thus the two old classes are detected even modulo the diagonal in $M^4$, since $\sum y_j=0$. The $q_2$ classes have zero localization at $q_1$ and map isomorphically onto the diagonal by quadratic reciprocity, since $q_2\equiv1\bmod4$ and $[p_j]_{q_2}=1$ for each $j$. Hence $\rk\Phi=4$.
+
+Now \eqref{eq:change} gives actual dimension at most $4+8-8=4$, and parity is even. The point gives positive rank off finitely many slopes, and the four distinct growing prime factors give infinitely many squareclasses. This proves the theorem for split cubics. It also covers any curve isogenous over $\Q$ to one with full rational two-torsion.
+
+
+\section{One nonzero rational two-torsion point}\label{sec:one}
+Write $E\colon y^2=x(x^2+a x+b)$ with $a,b\in\Z$, $c=a^2-4b$ nonsquare. If $b$ is square the curve $y^2=x(x^2-2a x+c)$ obtained by the standard two-isogeny has full rational two-torsion, already treated. Assume that $b$ too is nonsquare. Let $w$ be the rational torsion direction and $\pi:M\to\F_2$ the coordinate at the root zero. Then
+\[
+ 0\longrightarrow\F_2 w\longrightarrow M\xrightarrow{\pi}\F_2\longrightarrow0
+\]
+has extension class $c$. The global kernel of scalar inclusion on $H^1$ is $\langle c\rangle$, and $\ker\pi_*$ is its image. The Kummer class $\tau$ of the rational two-torsion point on $E$ has projection $b$ and its analogue on $E^d$ is $\tau+d w$ in additive squareclass notation. These assertions follow either by the connecting homomorphism or by the three root coordinates.
+
+At a good inert prime for $c$, width is one, and $\pi$ induces an isomorphism on unramified coinvariants. At a split prime width is two. There the projection of the unit part of the ramified graph vector in direction $w$ is $[b]_q$ by \eqref{eq:A}. In this section a pure class means a class in $\ker\pi_*$. Such classes in $V$ are $B/\langle c\rangle$ with $B$ as in \eqref{eq:scalar}. Indeed the locally trivial scalar kernel always lies in the inverse local condition.
+
+\subsection{Preparation}
+Take $S$ containing infinity, $2,3$, all bad primes and all divisors of $bc$. Impose local choices $d_v$ there and unramified conditions elsewhere. Define $\epsilon\in\F_2$ by
+\[
+                  (-1)^\epsilon=\prod_{v\in S}(c,d_v)_v
+\]
+using multiplicative Hilbert symbols. Arrange $\dim V+\epsilon$ odd by choosing the real sign. If $c>0$ only the dimension parity changes, while for $c<0$ the real cohomology is zero and only $\epsilon$ changes. Adjoining a ramified prime to $S$ preserves this invariant since precisely the inert primes change both parities.
+
+When $b$ and $c$ represent the same squareclass, we need also $\dim B-\dim B^*\le1$. At any finite place where $c$ is nonsquare, $b$ is nonsquare, so the projection of the Kummer space is nonzero, containing $b$. The local scalar inverse image has dimension at most one at odd places and at most two at $2$. Indeed the kernel of scalar inclusion has dimension one and the Kummer dimension is one at odd places and two at $2$. Where $c$ is square, use the local split choice of Section~\ref{sec:full} to make the projection nonzero, giving the same bounds. At good places outside $S$ the scalar condition is the unramified line (inertia acts trivially). At infinity the scalar dimension is at most one. Formula \eqref{eq:scalar} now gives the desired bound, which persists on adjoining new primes. For a new inert prime the inverse image is the unramified line, since $c$ is the unramified nonsquare and a ramified scalar has nonzero inertia but zero projection, whereas the unramified scalar maps to zero. To verify the exclusion of the ramified scalar directly, the ramified Kummer line is generated by $\tau+d w$ whose projection is the nonsquare $b$ at such a place. At a split prime use transversality. These last bounds are needed only in the equal-squareclass case.
+
+We claim we can reach
+\begin{equation}\label{eq:one}
+                 \dim V=1,\qquad \epsilon=0,\qquad
+                    \pi_* V=\langle h\rangle,\quad h\ne1
+\end{equation}
+with multiplicative representatives on the right. If $V$ contains a nonpure class and has dimension at least two, choose an inert prime detecting its projection, by prescribing simultaneous nonsquare values for $c$ and that projection. The dimension drops by one. If $V=0$, an inert prime raises it to one. We explain how to leave a nonzero pure space without changing dimension.
+
+Choose a pure class represented by $s$ outside $\langle c\rangle$. When $b$ is independent of $c$, choose a split prime with $[s]_q=[b]_q=1$, possible since both characters restrict nontrivially over $\Q(\sqrt c)$. Old localization has rank one with image the line $w$, so the new dimension is unchanged and a new ramified class occurs in direction $w$. Its projection is nonzero by $[b]_q=1$.
+
+Suppose now that $b=c$ in squareclasses. The dual scalar space contains $c$. Indeed the projection of each local Kummer space annihilates $B_v$ by isotropy and contains $b$. If $\dim V\ge2$ and $V$ is pure, then $\dim B^*\ge\dim B-1=\dim V\ge2$. The same argument below applies whenever $B^*$ contains $s^*$ outside $\langle c\rangle$. Choose a split prime with $[s]_q=[s^*]_q=1$. The new ramified class cannot be pure, by scalar reciprocity against $s^*$, exactly as in Section~\ref{sec:full}. Its ramification at the split prime cannot be removed by changing its scalar representative by $c$.
+
+The remaining possibility is a pure line with $B^*=\langle c\rangle$. Then $\epsilon=0$. Seek a scalar $s_0$ for which $\tau+s_0w$ satisfies all conditions. The required corrections for $s_0$ modulo $B_v$ are $d_v$ at $S$ and zero elsewhere. The only dual test is $c$ and is passed since $\epsilon=0$. By the localization sequence after \eqref{eq:scalar} there is such an $s_0$, with projection $b\ne1$, contradicting purity. Thus we can always perform the asserted preparation, terminating by a dimension drop after each necessary change of a pure space of dimension at least two.
+
+\subsection{Specialization}
+Write $Q(u,v)=v^2+a uv+b u^2$. We use $D=u v Q(u,v)$. For each finite $\ell$ in the enlarged $S$ choose $v$ a unit and $u$ of sufficiently high valuation $k_\ell$ of the parity of $\ord_\ell d_\ell$. The norm $Q$ is then a square unit, and the unit part of $u$ can be chosen to make $D$ have class $d_\ell$. Put
+\[
+ U=\sgn(d_\infty)\prod_{\ell\in S,\ \ell<\infty}\ell^{k_\ell},
+            \qquad u=U p,\quad v=q .
+\]
+Choose a real box with $p,q>0$, $Q>0$ and $|u/v|$ small. At the finite places we have specified invertible residue classes of $p,q$ modulo a fixed sufficiently divisible modulus supported on $S$. We seek simultaneous primes $p,q,r=Q(Up,q)$. By construction $r$ is split for $c$ when large, and the product formula gives
+\[
+             \leg{c}{p}\leg{c}{q}=(-1)^\epsilon=1 .
+\]
+This constraint on the specified residues already follows locally from $D=UpqQ$, since $Q$ is a square at finite $S$ and positive at infinity, and $U$ is supported on $S$. Multiplying both local coordinates by a unit at each finite place preserves $D$ modulo squares and changes the residue classes of both primes by the same unit. The characters of $c$ and $h$ have conductors supported on $S$, since $h$ is unramified away from $S$. By choosing these multipliers we can arrange
+\[
+                     [c]_p=[c]_q=1,\qquad [h]_p=1 .
+\]
+There is no conflict even if $h=c$, and otherwise the two characters are independent.
+
+Lemma~\ref{lem:norm} below gives the required primes. Its local admissibility at $S$ follows from the chosen units, and outside $S$ at most four lines in the plane are excluded, with residue characteristic at least five. At the new primes the widths are $1,1,2$. The old line has nonzero evaluation at $p$ by the projection test, so \eqref{eq:change} gives dimension at most $1+4-2=3$. It is odd by the parity change rule. Thus the rank is even by (P), and the point forces rank two for the infinitely many growing squareclasses. This completes the proof of Theorem~\ref{thm:main} subject to the prime-value lemma.
+
+
+\section{Counting distinct squareclasses}\label{sec:count}
+The parameter counts also give a quantitative consequence. For clarity we give an argument which works even if the initial prime count is interpreted as counting pairs with multiplicity.
+
+\begin{cor}
+Under the hypotheses of Theorem~\ref{thm:main}, for some fixed $A>0$ depending at most on the curve, the proposed lower bound is
+\[
+ \#\{d\in\Z:0<|d|\le H,\ d\text{ squarefree},\ \rk E^d(\Q)=2\}
+                 \gg_E \frac{\sqrt H}{(\log H)^A}.
+\]
+\end{cor}
+\begin{proof}
+Use $T$ for the linear size of the parameters, including constant factors depending on the prescribed progressions. In Section~\ref{sec:sieve} we have $T\asymp X$, and \eqref{eq:hbm} and the strict upper bound for bad pairs leave $\gg T^2/(\log T)^{1+2c_0}$ pairs. Here $(u,v)=1$. In Section~\ref{sec:full} the linear equations theorem gives $\gg T^2/(\log T)^4$ pairs. In Section~\ref{sec:one} the lower bound for the two prime weights over prime ideals in Appendix~\ref{app:norm}, divided by $O(\log^2 T)$, gives $\gg T^2/(\log T)^3$ pairs. In those two sections the gcd of $u,v$ is bounded, since the large prime factors are distinct, and the omitted equality lines have $O(T)$ points. In every case the signed squarefree part $d$ of $D$ satisfies $T\ll |d|\ll T^4$, since at least one growing prime divides it. Each slope occurs a bounded number of times, so the finitely many exceptional slopes can be dropped.
+
+There is a uniform bound for the number of these slopes on any one of the rank-two twists. Transport the canonical height to the fixed curve over $\overline\Q$. For a point with rational slope $x=m/n$ in lowest terms, the absolute difference of its canonical height and $\tfrac12\log\max(|m|,|n|)$ is $O_E(1)$. Every nontorsion point of $E^d(\Q)$ has such an $x$, with $d$ the squareclass of $n^4 f(m/n)\ne0$. Consequently
+\[
+      |d|\le |n^4 f(m/n)|\ll_E\max(|m|,|n|)^4,\qquad
+      \widehat h\ge\tfrac18\log|d|-O_E(1).
+\]
+The chosen points have $\widehat h\le\tfrac12\log T+O_E(1)$. In the two-dimensional Mordell--Weil lattice with squared norm $\widehat h$, their images lie in a disk of radius $O_E(\sqrt{\log T})$, with distinct images separated by $\gg_E\sqrt{\log T}$. Disjoint disks of half the separation give a bounded count. The torsion is uniformly bounded by the bounded-degree argument in Section 1. Thus the proposed pair counts survive passage to squareclasses up to constants. A preliminary fixed twist multiplies the squarefree height by at most a fixed factor in either direction. Taking $T$ a sufficiently small fixed multiple of $H^{1/4}$ proves the claim.
+\end{proof}
+
+\appendix
+\section{Two prime coordinates and a quadratic norm}\label{app:norm}
+The real-place and progression conditions in Section~\ref{sec:one} merit a separate argument. Theorem A of \cite{AW} is stated for imaginary quadratic fields. We adapt the two-coordinate proof of Green and Sawhney \cite{GS}, using their ideal sieve and analytic lemmas. We spell out the lattice, the treatment of real quadratic units, and the differencing directions.
+
+\begin{lemma}\label{lem:norm}
+Let $\alpha$ be an integral generator of a quadratic field $K$ and $U$ a fixed nonzero integer. Write
+\[
+                  z=y-U\alpha x,\qquad F(x,y)=N_{K/\Q}(z).
+\]
+Fix a box with compact closure in the positive quadrant on which $F>0$, and invertible classes for $x,y$ modulo $m_0$. Suppose $F$ is a unit at the primes of $m_0$ on these classes and that at each other prime some pair has $xyF$ a unit. Under \textup{(H)}, in every sufficiently large dilate of the box there are primes $x,y$ in these classes with $F(x,y)$ prime.
+\end{lemma}
+In our application $\alpha$ is a root of $t^2+a t+b$. Extend the fixed congruences by local admissibility to include $2,3$, the field discriminant and all primes dividing $[\ooK:\Z+U\alpha\Z]$. Shrink the box if necessary.
+
+\subsection{The model count}
+Let the dilation be $T$, put $X=C_0T^2$ for a sufficiently large fixed $C_0$, and write $N=\sqrt X$. Both archimedean absolute values of $z$ are comparable with $N$ on the box, also in the real case, by compactness and the norm lower bound. Define
+\[
+ \Lambda'(n)=\1_{\{n\ {\rm prime}\}}\log n,\quad
+ \Lambda_R(n)=\prod_{\ell\le R}(1-1/\ell)^{-1}
+                  \1_{\{(n,\prod_{\ell\le R}\ell)=1\}},
+ \quad R=\exp((\log \lfloor N\rfloor)^{1/10}).
+\]
+Every coordinate weight includes its fixed interval and congruence. We will replace the two $\Lambda'$ weights in the sum over elements $z$ generating prime ideals by $\Lambda_R$, with error $o(X/\log X)$.
+
+For the model count, in an integral basis the region is a convex parallelogram and the fixed progression a coset of a fixed sublattice, hence a union of classes modulo a fixed rational integer supported on the enlarged modulus. These are unit classes. For each prime $\ell$ outside this support the fraction of unit classes of $\ooK/\ell\ooK$ with both coordinates nonzero is
+\[
+   \beta_\ell=1-\frac{2(\ell-1)}{|(\ooK/\ell\ooK)^\times|}
+                 =1-\frac2\ell+O(\ell^{-2}).
+\]
+Indeed the two axes with zero removed consist of units and are disjoint. Each $\beta_\ell$ is positive. Use Kai's prime-element theorem \cite[Theorem 3.1.1]{Kai}. The exceptional real character term is absent under (H) by the quadratic extension factorization of Dedekind zeta functions. For rational moduli through $\exp(O((\log X)^{1/5}))$ the log-weighted error per class is $O(X\exp(-c\sqrt{\log X}))$ for some $c>0$.
+
+Impose the additional exclusions through $R$ by consecutive Bonferroni truncations at orders near $(\log X)^{1/10}$. The products of primes involved are at most $\exp(O((\log X)^{1/5}))$. The number of moduli times the maximum number of classes has the same bound with a larger constant. On the main terms the omitted elementary symmetric tail is bounded by the exponential-series tail with argument $\sum_{\ell\le R}(1-\beta_\ell)=O(\log\log X)$ and is smaller than every fixed inverse log power. The Chinese remainder theorem gives the product of the $\beta_\ell$. Prime elements of norm $\asymp X$ are units at all these primes. After the two normalizations the Euler product converges to a positive number. The ideal logarithm is comparable with $\log X$, so the model count is $\gg X/\log X$. Degree-two prime ideals contribute $O(\sqrt X\log^2 X)$ even for the larger weights, since each ideal has $O(1)$ generators in the box. For real $K$ this bound follows from the bounded ratio of the two archimedean sizes and geometric spacing of units.
+
+\subsection{The ideal sieve and the lattice}
+Telescope one coordinate at a time. Let $f_1$ be the restricted difference $\Lambda'-\Lambda_R$ in one coordinate and $f_2$ either restricted weight in the other. Exchange the coordinate labels when necessary. For an integral ideal put
+\[
+            w(\mathfrak a)=\sum_{(z)=\mathfrak a} f_1(x) f_2(y)
+\]
+where the factors are evaluated at the same generator, and weights are zero off the coordinate lattice. This is bounded by $O((\log X)^2)$ and supported on norms in $[cX,X]$ for some fixed $c>0$.
+
+Use \cite[Definition 3.1 and Lemma 3.2]{GS}, valid for an arbitrary fixed number field. The required estimates, for any fixed saving $B$ and sufficiently large $C=C(B)$, are
+\begin{align}
+ \sum_{\Nm\mathfrak d\sim D}\left|\sum_{\mathfrak d\mid\mathfrak a}
+                   w(\mathfrak a)\right|&\ll X(\log X)^{-B}
+         &&(D\le N(\log X)^{-C}),\label{eq:I}\\
+ \left|\sum_{\Nm\mathfrak d\sim D,\ \mathfrak b}
+          a_{\mathfrak d} b_{\mathfrak b} w(\mathfrak d\mathfrak b)\right|
+  &\ll X(\log X)^{-B}
+         &&((\log X)^C\le D\le X^{3/8}),\label{eq:II}
+\end{align}
+where coefficients are bounded by one and $\sim D$ denotes a dyadic interval. Apply the proof there to the weights divided by their common log-square upper bound, using the one-bounded form of the argument. With $B$ sufficiently large, the sieve leaves only a sum over two prime ideals, both of norm at least $N\exp(-(\log\log X)^2)$, up to $o(X/\log X)$.
+
+Split $\mathfrak d$ by class. With a fixed integral representative $\mathfrak c$ write $\mathfrak d=(s)\mathfrak c$, $s\in\mathfrak c^{-1}$. Select one such $s$ having both absolute values $\asymp\sqrt D$, by unit balancing in the real case. The generators of principal ideals divisible by $\mathfrak d$ are $z=s t$ with $0\ne t\in\mathfrak c$, and $\mathfrak b=(t)\mathfrak c^{-1}$. We sum over all these $t$, with no unit restriction on $t$. In fixed bases the integer vectors $s,t$ have lengths $O(\sqrt D),O(Y)$ with $Y=N/\sqrt D$, by balance and the support. Clearing fixed denominators gives two integer linear forms in $t$ with rows $A(s),B(s)$. Each row depends linearly and invertibly on $s$ over $\Q$, since multiplication by any nonzero element is invertible and each coordinate functional is nonzero. Their determinant is a fixed nonzero rational multiple of $N_{K/\Q}(s)$ of magnitude $\asymp D$, and both lengths are $\asymp\sqrt D$.
+
+Absorb the denominators by defining functions on their multiples and zero elsewhere. Denote these functions divided by $C_1\log X$ by $F_1,F_2$, both bounded by one and supported in $[-C_2N,C_2N]$. By \cite[Proposition 4.4]{GS}, for every fixed $k\ge2$ and every $A_0>0$,
+\begin{equation}\label{eq:gowers}
+                     \|F_1\|_{U^k[O(N)]}\ll_{k,A_0}(\log X)^{-A_0}.
+\end{equation}
+Here $O(N)$ in a norm denotes a sufficiently large fixed multiple of $N$, with zero extension. Embed into a cyclic group of prime order a sufficiently large constant times $N$ to avoid wraparound in the relevant cubes. Interval and progression cutoffs have Fourier $\ell^1$ norm $O(\log N)$ by the geometric sum, and modulation preserves the Gowers norm for $k\ge2$. Dilation with zero extension to nonmultiples changes cube normalization by a bounded factor. The initial interval in the cited proposition can be taken of length $\lfloor N\rfloor$, by choosing $C_0$ large.
+
+
+\subsection{Differencing the rows}
+Suppose an estimate fails with $B$ fixed. In this subsection a quantity is called large if bounded below by $(\log X)^{-C_3}$ for some fixed exponent depending on $B$ and the fixed data. A bounded number of Cauchy--Schwarz and averaging steps can enlarge the exponent by fixed factors. These factors are independent of the range constant $C$, chosen last.
+
+In \eqref{eq:I} failure gives, for a large proportion on the scale $D$ of the selected $s$, a large absolute average of $F_1(A(s)t) F_2(B(s)t)$ over a box of side $O(Y)$, normalized by $Y^2$. In \eqref{eq:II} the coefficient of $t$ depends only on $(t)\mathfrak c^{-1}$. Cauchy--Schwarz in $t$ removes it, leaving a large proportion on the scale $D^2$ of pairs $(s,s')$ with a large average of the two factors and the conjugates of the two corresponding factors at $s'$. Take a common box by the support bound.
+
+With target row $A=A(s)$ write $B_i$ for the other rows, so there are $j=1$ or $3$ rows to be removed. Define
+\[
+                      d_i=\det(A,B_i),\qquad H=\lfloor N/D\rfloor .
+\]
+In Type II discard pairs with any $d_i=0$. For fixed $s$ the offending $s'$ lie on a bounded number of lines, costing $O(D^{3/2})$ pairs. Discard also $s$ whose target row has gcd above $(\log X)^{C_4}$ for sufficiently large fixed $C_4$. Their number is $O(D/(\log X)^{C_4}+\sqrt D\log(2D))$ by counting multiples, and for $D$ below a small constant times $(\log X)^{2C_4}$ there are none. A bounded choice of unimodular changes of the $t$ basis makes both entries of $A$ comparable with $\sqrt D$. For example add or subtract the larger coordinate to the smaller one, choosing the sign to avoid cancellation. Group $s$ according to the change before Cauchy--Schwarz and take the common box in the new basis. The determinants change at most by sign.
+
+For each other row translate $t$ by $h(-B_{i,2},B_{i,1})$ with $h$ uniform on $[-H,H]\cap\Z$. This displacement is $O(Y)$ and leaves the corresponding factor unchanged. Average the translated sum, use Cauchy--Schwarz in $t$ to remove the invariant factor, and expand the square, introducing independent $h_i,h_i'$. Repetition gives a large average of the absolute value of
+\[
+  Y^{-2}\sum_{t\in I_1\times I_2}
+      \Delta_{d_1(h_1-h_1')}\cdots\Delta_{d_j(h_j-h_j')} F_1(A t+b')
+\]
+where $\Delta_h f(x)=f(x+h)\overline{f(x)}$. The sign of each difference can be reversed by exchanging the shifts. Here $b'$ is $A$ applied to an integer translation of size $O(Y)$, so it can be absorbed into $I_1,I_2$. These intervals are intersections of translates of the original box intervals and lie in $[-O(Y),O(Y)]$. Specifically the translated indicators stay inside the sum, the outer sum is confined to an enlarged box of $O(Y^2)$ points, and the two translated copies of each remaining factor have the same row. Thus the iteration works also when the intervals depend on prior shifts.
+
+Apply \cite[Lemma 5.4]{GS} to the target row. Its coefficients are comparable with $\sqrt D$, their gcd is bounded by a fixed log power, and $N/D$ exceeds any required fixed log power by the choice of $C$. Thus
+\begin{equation}\label{eq:cubes}
+ \E_{\text{rows}}\E_{\mathbf h,\mathbf h'}
+ \big\|\Delta_{d_1(h_1-h_1')}\cdots
+ \Delta_{d_j(h_j-h_j')} F_1\big\|_{U^2[O(N)]}^4
+ \quad\text{is large}.
+\end{equation}
+Here the rows are indexed by $s$ or $(s,s')$ on retained sets of large relative size. The cited lemma is applied pointwise to the large inner averages with its small parameter a sufficiently small fixed inverse log power.
+
+\subsection{Converting the differences into Gowers norms}
+For either type and each $i$ the marginal distribution of $d_i$ at $0<|n|\ll D$ is bounded by
+\begin{equation}\label{eq:div}
+       \Prob(d_i=n)\ll (\log X)^{C_5}\tau(|n|)/D
+\end{equation}
+with a fixed exponent, where $\tau$ counts divisors. For the same-$s$ determinant this follows by counting ideals of a specified norm. There are at most $\tau(m)$ ideals of norm $m$ in a quadratic field, by factoring rational primes, and the fixed rational scaling of the norm costs a constant. For different rows the determinant is a nonsingular bilinear form since both row maps are invertible. Write it as $v_1s'_1+v_2s'_2$ with $v$ a fixed invertible linear image of $s$, of size $\asymp\sqrt D$. There are $O(1+\gcd(v_1,v_2))$ possibilities for $s'$ on this line in the box. The gcd must divide $n$, and $O(D/g^2)$ vectors $v$ are multiples of $g\ll\sqrt D$. Summing $(1+g)D/g^2$ over $g\mid n$ and dividing by the size of the retained set proves \eqref{eq:div}.
+
+In Type I the shift $d_1(h-h')$ equals zero with probability $O(1/H)$. Its remaining distribution is bounded pointwise by $(\log X)^{C_6}\tau_3(|n|)/N$, by summing \eqref{eq:div} over divisors of $n$, where $\tau_3$ counts ordered three-factor decompositions. Its squared $\ell^2$ norm is $O((\log X)^{C_7}/N)$ by the elementary divisor moment bound $\sum_{n\le Z}\tau_3(n)^2\ll Z(\log(2Z))^8$. The atom at zero can be discarded by the choice of $C$. Cauchy--Schwarz in the remaining shift in \eqref{eq:cubes} gives a large unweighted average of $\|\Delta_h F_1\|_{U^2}^4$, since this expression is bounded. Expanding gives a large $U^3$ norm, contradicting \eqref{eq:gowers}.
+
+In Type II let $\mu_{i,s,s'}$ be uniform on $d_i[-H,H]$ with integer steps. Expand the $U^2$ average in \eqref{eq:cubes} first, using shifts $v,w$. For fixed $v,w$ the remaining cube average is the Gowers--Peluse box expression for $g=\Delta_v\Delta_w F_1$ with the three measures $\mu_i$. Explicitly, for measures $\nu_1,\ldots,\nu_j$ this expression is
+\[
+  \frac1{N'}\sum_{x\in\Z}
+       \E_{a_i,a_i'\sim\nu_i}
+       \Delta_{a_1-a_1'}\cdots\Delta_{a_j-a_j'}g(x),
+\]
+with independent pairs and $N'$ a sufficiently large fixed multiple of $N$. It is nonnegative by summing the last pair as a square. All changes of ambient scale here cost fixed factors by zero extension. For a large proportion of $v,w$ the mean of this expression over row pairs is large.
+
+Apply the concatenation lemma \cite[Lemma 5.5]{GS} with $j=3$ and $m=8$. Its conclusion is a large average of a box expression with a fixed number of directions, one for each original position and each eight-element subset of a fixed list of independent row pairs. Each new direction is the convolution of the corresponding eight measures. To verify the requisite spreading, for a fixed position put $\nu=\E_{\text{rows}}\mu_i*\widetilde\mu_i$, where the tilde is reflection. Exactly the preceding divisor bound gives
+\[
+       \nu=a\delta_0+\nu_0,\qquad a\ll H^{-1},\qquad
+       \nu_0(0)=0,\quad \|\nu_0\|_2^2\ll(\log X)^{C_8}/N .
+\]
+The expected squared $\ell^2$ norm of each eightfold convolution is $\nu^{*8}(0)$. Terms with at least two $\nu_0$ factors are bounded by $\|\nu_0\|_2^2$ by Cauchy--Schwarz. The one-factor term vanishes. The remaining atom contributes $O(H^{-8})$, acceptable since $H\gg X^{1/8}$. Thus each expectation is at most a fixed log power divided by $N$. By Markov's inequality and a union bound, discard a smaller fraction than half the large average to make all squared norms at most a larger fixed log power divided by $N$. The box expressions are bounded, so some retained expression is large. Now \cite[Corollary 5.3]{GS} gives a large ordinary $U^k$ norm of $g$ for a fixed $k$ independent of $X$. Averaging the $2^k$-th powers over $v,w$ and expanding gives a large $U^{k+2}$ norm of $F_1$. This contradicts \eqref{eq:gowers} and proves both estimates.
+
+\subsection{The two-prime-ideal remainder}
+Fix the first prime ideal $\mathfrak p$ of norm $P$ in the balanced range of the sieve. In the lattice for $t$ above, use a box of side $Y\asymp\sqrt{X/P}$. We need an upper bound for the absolute weights with $\mathfrak b$ also prime. Expand each coordinate bound using $\Lambda'$ or $\Lambda_R$. A prime coordinate has weight at most $O(\log X)$ and excludes divisors up to $X^\gamma$. A model coordinate has weight $O(\log R)$ and excludes divisors through $R$. The norm of $t$, up to a fixed factor, excludes primes through $X^\gamma$ since $\mathfrak b$ is prime of norm $\gg N\exp(-(\log\log X)^2)$. Here $\gamma>0$ is sufficiently small and fixed.
+
+Outside fixed primes the coordinate change is invertible modulo every sieving prime, since its determinant is a fixed factor times $P$. In the product coordinates the norm exclusion consists of $1+\chi_K(\ell)$ lines through the origin when split, or only the origin when inert, where $\chi_K$ is the quadratic field character. The two axes are different from the split norm lines, since each axis has nonzero norm away from zero. Thus the forbidden density is
+\[
+                (1+\chi_K(\ell)+j_\ell)/\ell+O(\ell^{-2})
+\]
+where $j_\ell$ is the number of coordinate exclusions active at $\ell$. This count is uniform in $\mathfrak p$. The upper sieve \cite{FI} bounds the number left by
+\[
+        \ll Y^2\,(\log X)^{-1}(\log Z_1)^{-1}(\log Z_2)^{-1}
+\]
+where $Z_i=X^\gamma$ or $R$ respectively. In detail a squarefree modulus $d$ has at most $5^{\omega(d)}d$ excluded simultaneous residue pairs by the Chinese remainder theorem, giving total box error $O(5^{\omega(d)}(Y+d))$ at $d$. Use the upper fundamental lemma of sieve dimension at most four \cite{FI} with level $X^{1/12}$ and $\gamma$ sufficiently small. These errors sum to $o(Y^2/\log^4 X)$ since $Y=X^{1/4+o(1)}$. The dimension bound follows by Mertens' theorem for the fixed quadratic character and $j_\ell\le2$, and the product gives the displayed estimate. Multiplying the weights back costs at most $O(\log Z_1\log Z_2)$ with a fixed constant depending on $\gamma$.
+
+The absolute sum for this first ideal is consequently $O(X/(P\log X))$. The sum of $1/P$ for the balanced prime ideals is $O((\log\log X)^2/\log X)$ by the prime ideal theorem and partial summation. This bounds the entire remainder by $o(X/\log X)$. The two replacements are proved, so the positive model count gives the assertion of Lemma~\ref{lem:norm}. \hfill$\square$
+
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{AW} N. Achenjang and K. Woo, \emph{Prime values of linear forms and a quadratic form: one proof and two arithmetic applications}, \arx{2611.16062}. See Theorem A and Theorem 10.1.
+\bibitem{DD} T. Dokchitser and V. Dokchitser, \href{https://annals.math.princeton.edu/2010/172-1/p11}{\emph{On the Birch--Swinnerton-Dyer quotients modulo squares}}, Ann. of Math. 172 (2010), 567--596.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{GS} B. Green and M. Sawhney, \emph{Primes of the form $p^2+nq^2$}, \arx{2410.04189}. See Lemmas 3.2, 5.4, 5.5, Corollary 5.3 and Proposition 4.4.
+\bibitem{GT} B. Green and T. Tao, \emph{Linear equations in primes}, \arx{math/0606088}. See also their work on the M\"obius function and nilsequences, \arx{0807.1736}.
+\bibitem{GTZ} B. Green, T. Tao and T. Ziegler, \emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm}, \arx{1009.3998}.
+\bibitem{HB} D. R. Heath-Brown, \href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums}{\emph{A mean value estimate for real character sums}}, Acta Arith. 72 (1995), 235--275.
+\bibitem{HBM} D. R. Heath-Brown and B. Z. Moroz, \href{https://academic.oup.com/plms/article-abstract/88/2/289/1524470}{\emph{On the representation of primes by cubic polynomials in two variables}}, Proc. London Math. Soc. 88 (2004), 289--312. \href{https://ora.ox.ac.uk/objects/uuid:f9bbed32-c170-427e-b683-8fd72a426827/files/m98f5c889f0f41496bdbd5f3cfca2b711}{Oxford manuscript}, Theorem 2 and equation (3.1).
+\bibitem{Kai} W. Kai, \emph{Notes on Mitsui's Prime Number Theorem with Siegel zeros}, \arx{2209.11816}, Theorem 3.1.1.
+\bibitem{KMR1} Z. Klagsbrun, B. Mazur and K. Rubin, \emph{Disparity in Selmer ranks of quadratic twists of elliptic curves}, \arx{1111.2321}.
+\bibitem{KMR2} Z. Klagsbrun, B. Mazur and K. Rubin, \emph{A Markov model for Selmer ranks in families of twists}, \arx{1303.6507}.
+\bibitem{KS} P. Koymans and A. Smith, \emph{Tamagawa ratios and unbounded Selmer moments}, \arx{2606.31649}.
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in Algebraic Number Fields, Academic Press, 1977, 409--464.
+\bibitem{N} F. Naccarato, \emph{On elliptic curves with prescribed analytic rank at least $2$}, \arx{2611.21447}, Theorem 1 and Section 4.
+\bibitem{PR} B. Poonen and E. Rains, \emph{Random maximal isotropic subspaces and Selmer groups}, \arx{1009.0287}.
+\bibitem{ERH} OpenAI, \oa{The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript dated 11 December 2026.
+\bibitem{BSD} OpenAI, \oa{On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$}, manuscript dated 19 December 2026.
+\bibitem{Sha} OpenAI, \oa{Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, manuscript dated 19 December 2026.
+\bibitem{EHR} OpenAI, \oa{The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}, manuscript dated 19 December 2026.
+\end{thebibliography}
+\end{document}
